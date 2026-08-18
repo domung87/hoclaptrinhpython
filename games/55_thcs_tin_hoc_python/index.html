@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0284C7">
+  <title>Thuật Toán & Lập Trình Python - Tin Học THCS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0284C7;
+      --primary-light: #38BDF8;
+      --accent: #F59E0B;
+      --correct: #10B981;
+      --wrong: #EF4444;
+      --text-dark: #1E293B;
+      --text-muted: #64748B;
+      --bg-start: #F0F9FF;
+      --bg-mid: #FEF9C3;
+      --bg-end: #FDF2F8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--bg-start), var(--bg-mid) 35%, var(--bg-end) 70%, #F0FDF4);
+      padding: 1rem;
+    }
+    
+    .wave-bg {
+      position: fixed;
+      bottom: 0; left: 0;
+      width: 200%; height: 120px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120'%3E%3Cpath fill='%230284C7' fill-opacity='0.06' d='M0,40L60,45C120,50,240,60,360,55C480,50,600,35,720,30C840,25,960,30,1080,40C1200,50,1320,65,1380,72L1440,80L1440,120L1380,120C1320,120,1200,120,1080,120C960,120,840,120,720,120C600,120,480,120,360,120C240,120,120,120,60,120L0,120Z'%3E%3C/path%3E%3C/svg%3E") repeat-x;
+      background-size: 50% 100%;
+      animation: waveSlide 10s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes waveSlide { 0%{background-position:0 0} 100%{background-position:50% 0} }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* Back button */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      background: white;
+      border-radius: 999px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      text-decoration: none;
+      box-shadow: 0 3px 0 #CBD5E1, 0 6px 12px rgba(0,0,0,0.06);
+      transition: all 0.15s ease;
+      margin-bottom: 1.5rem;
+    }
+    .back-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #CBD5E1, 0 8px 16px rgba(0,0,0,0.1); }
+    .back-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #CBD5E1; }
+    
+    /* Hero section */
+    .hero {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 8px 0 #0277BD, 0 15px 25px rgba(0,0,0,0.08);
+      margin-bottom: 1.5rem;
+    }
+    .hero-icon {
+      font-size: 4rem;
+      margin-bottom: 0.5rem;
+      animation: heroPulse 2s ease-in-out infinite;
+    }
+    @keyframes heroPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+    .hero h1 {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .hero p {
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    
+    /* Stats cards */
+    .stats-row {
+      display: flex;
+      gap: 0.8rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .stat-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 0 #0277BD, 0 8px 15px rgba(0,0,0,0.06);
+      min-width: 100px;
+    }
+    .stat-card .stat-value {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .stat-card .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    
+    /* Topic preview */
+    .topics-section {
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 0 #E2E8F0, 0 15px 25px rgba(0,0,0,0.08);
+      margin-bottom: 1.5rem;
+    }
+    .topics-section h2 {
+      font-size: clamp(1.1rem, 3vw, 1.4rem);
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .topic-list {
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+    }
+    .topic-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.8rem 1rem;
+      background: linear-gradient(135deg, #F0F9FF, #FEF9C3);
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+    }
+    .topic-item .topic-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    
+    /* Start button */
+    .start-btn {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto 2rem;
+      padding: 1.2rem 2rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(1.1rem, 3vw, 1.4rem);
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #01579B, 0 12px 25px rgba(2,132,199,0.3);
+      transition: all 0.15s ease;
+      text-decoration: none;
+      text-align: center;
+    }
+    .start-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 9px 0 #01579B, 0 16px 30px rgba(2,132,199,0.35);
+    }
+    .start-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #01579B, 0 6px 15px rgba(2,132,199,0.25);
+    }
+    
+    /* Floating decorations */
+    .float-deco {
+      position: fixed;
+      font-size: 2.5rem;
+      opacity: 0.12;
+      animation: floatDeco 7s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .float-deco:nth-child(1){top:10%;left:5%;animation-delay:0s}
+    .float-deco:nth-child(2){top:20%;right:8%;animation-delay:1.5s}
+    .float-deco:nth-child(3){bottom:30%;left:3%;animation-delay:3s}
+    .float-deco:nth-child(4){bottom:15%;right:5%;animation-delay:2s}
+    @keyframes floatDeco { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-15px) rotate(8deg)} }
+    
+    @media (max-width: 600px) {
+      .hero { padding: 1.5rem 1rem; }
+      .stat-card { min-width: 80px; padding: 0.8rem 1rem; }
+      .stat-card .stat-value { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorations -->
+  <div class="float-deco">🐍</div>
+  <div class="float-deco">⭐</div>
+  <div class="float-deco">💡</div>
+  <div class="float-deco">🏆</div>
+  <div class="wave-bg"></div>
+  
+  <div class="container">
+    <!-- Back -->
+    <a href="../index.html" class="back-btn">← Quay lại thư viện</a>
+    
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-icon">🐍</div>
+      <h1>Thuật Toán & Lập Trình Python</h1>
+      <p>Tư duy thuật toán, cấu trúc điều khiển và lập trình Python cơ bản</p>
+      
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-value">5</div>
+          <div class="stat-label">Câu hỏi</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">⭐</div>
+          <div class="stat-label">3 sao</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">⏱️</div>
+          <div class="stat-label">Đếm ngược</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">🔥</div>
+          <div class="stat-label">Combo</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Topics -->
+    <div class="topics-section">
+      <h2>📋 Chủ đề học tập</h2>
+      <ul class="topic-list">
+        <li class="topic-item"><span class="topic-num">1</span> Hàm print() - Xuất thông tin ra màn hình</li>
+        <li class="topic-item"><span class="topic-num">2</span> Cấu trúc rẽ nhánh if-else</li>
+        <li class="topic-item"><span class="topic-num">3</span> Vòng lặp for và range()</li>
+        <li class="topic-item"><span class="topic-num">4</span> Gán giá trị biến với dấu =</li>
+        <li class="topic-item"><span class="topic-num">5</span> Thuật toán tìm kiếm nhị phân</li>
+      </ul>
+    </div>
+    
+    <!-- Start Button -->
+    <a href="./game_01_Bat_dau.html" class="start-btn">
+      🚀 Bắt đầu trò chơi
+    </a>
+  </div>
+</body>
+</html>

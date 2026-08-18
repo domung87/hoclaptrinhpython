@@ -1,0 +1,19 @@
+# Upload files
+upload_*.jpg
+upload_*.png
+upload_*.jpeg
+upload_*.gif
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node modules (if any)
+node_modules/
+npm-debug.log*
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo

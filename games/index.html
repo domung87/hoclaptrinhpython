@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0284C7">
+  <title>Thư Viện Game Giáo Dục</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0284C7;
+      --primary-light: #38BDF8;
+      --accent: #F59E0B;
+      --accent-light: #FBBF24;
+      --correct: #10B981;
+      --wrong: #EF4444;
+      --warning: #F97316;
+      --bg-start: #F0F9FF;
+      --bg-mid: #FEF9C3;
+      --bg-end: #FDF2F8;
+      --text-dark: #1E293B;
+      --text-muted: #64748B;
+      --card-shadow: 0 8px 0 #0277BD, 0 15px 25px rgba(0,0,0,0.08);
+      --btn-shadow: 0 5px 0 #0277BD;
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--bg-start), var(--bg-mid) 35%, var(--bg-end) 70%, #F0FDF4);
+      padding: 1rem;
+      position: relative;
+    }
+    
+    /* Wave background */
+    .wave-bg {
+      position: fixed;
+      bottom: 0; left: 0;
+      width: 200%; height: 120px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120'%3E%3Cpath fill='%230284C7' fill-opacity='0.06' d='M0,40L60,45C120,50,240,60,360,55C480,50,600,35,720,30C840,25,960,30,1080,40C1200,50,1320,65,1380,72L1440,80L1440,120L1380,120C1320,120,1200,120,1080,120C960,120,840,120,720,120C600,120,480,120,360,120C240,120,120,120,60,120L0,120Z'%3E%3C/path%3E%3C/svg%3E") repeat-x;
+      background-size: 50% 100%;
+      animation: waveSlide 10s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes waveSlide { 0%{background-position:0 0} 100%{background-position:50% 0} }
+    
+    /* Header */
+    .header {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .header h1 {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+    .header p {
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    
+    /* Category filter */
+    .category-bar {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 1rem 0;
+      position: relative;
+      z-index: 1;
+    }
+    .cat-btn {
+      padding: 0.5rem 1.2rem;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background: white;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #CBD5E1, 0 6px 12px rgba(0,0,0,0.06);
+      transition: all 0.15s ease;
+      color: var(--text-dark);
+    }
+    .cat-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #CBD5E1, 0 8px 16px rgba(0,0,0,0.1); }
+    .cat-btn.active { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 3px 0 #01579B; }
+    .cat-btn.active:hover { box-shadow: 0 5px 0 #01579B; }
+    
+    /* Game grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* Game card */
+    .game-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      transition: all 0.25s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .game-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 0 #0277BD, 0 20px 35px rgba(0,0,0,0.12);
+    }
+    .game-card-thumb {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .game-card-thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.05) 100%);
+    }
+    .game-card-body {
+      padding: 1rem 1.2rem 1.2rem;
+    }
+    .game-card-badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .game-card-title {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 0.3rem;
+      line-height: 1.3;
+    }
+    .game-card-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+    .game-card-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .game-card-meta span { display: flex; align-items: center; gap: 0.3rem; }
+    
+    /* Badge colors */
+    .badge-tin-hoc { background: #DBEAFE; color: #1D4ED8; }
+    .badge-toan { background: #D1FAE5; color: #065F46; }
+    .badge-van { background: #FCE7F3; color: #9D174D; }
+    .badge-anh { background: #FEF3C7; color: #92400E; }
+    
+    /* Zalo Widget */
+    .zalo-widget {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+    .zalo-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #0068FF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(0,104,255,0.4);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+      font-size: 1.8rem;
+    }
+    .zalo-btn:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(0,104,255,0.5); }
+    .zalo-popup {
+      display: none;
+      position: absolute;
+      bottom: 70px;
+      right: 0;
+      width: 320px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      overflow: hidden;
+    }
+    .zalo-popup.show { display: block; animation: popIn 0.3s ease; }
+    @keyframes popIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+    .zalo-popup-header {
+      background: #0068FF;
+      color: white;
+      padding: 1rem;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .zalo-popup-body {
+      padding: 1rem;
+      text-align: center;
+    }
+    .zalo-popup-body p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem; font-weight: 600; }
+    .zalo-popup-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.5rem;
+      background: #0068FF;
+      color: white;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 3px 0 #0050CC;
+      transition: all 0.15s ease;
+    }
+    .zalo-popup-link:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #0050CC; }
+    .zalo-popup-link:active { transform: translateY(2px); box-shadow: 0 1px 0 #0050CC; }
+    
+    /* Floating icons decoration */
+    .float-deco {
+      position: fixed;
+      font-size: 2rem;
+      opacity: 0.12;
+      animation: floatDeco 7s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .float-deco:nth-child(1){top:10%;left:5%;animation-delay:0s}
+    .float-deco:nth-child(2){top:30%;right:8%;animation-delay:1.5s}
+    .float-deco:nth-child(3){bottom:30%;left:3%;animation-delay:3s}
+    .float-deco:nth-child(4){top:60%;right:5%;animation-delay:2s}
+    @keyframes floatDeco { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-15px) rotate(8deg)} }
+    
+    /* Responsive */
+    @media (max-width: 600px) {
+      .games-grid { grid-template-columns: 1fr; padding: 0.5rem; gap: 1rem; }
+      .zalo-widget { bottom: 15px; right: 15px; }
+      .zalo-popup { width: 280px; right: -10px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Decoration -->
+  <div class="float-deco">🐍</div>
+  <div class="float-deco">⭐</div>
+  <div class="float-deco">💡</div>
+  <div class="float-deco">🏆</div>
+  <div class="wave-bg"></div>
+  
+  <!-- Header -->
+  <header class="header">
+    <h1>🎮 Thư Viện Game Giáo Dục</h1>
+    <p>Chọn trò chơi để bắt đầu học tập vui vẻ!</p>
+  </header>
+  
+  <!-- Category Filter -->
+  <div class="category-bar">
+    <button class="cat-btn active" data-cat="all">🎯 Tất cả</button>
+    <button class="cat-btn" data-cat="tin-hoc">🖥️ Tin Học</button>
+    <button class="cat-btn" data-cat="toan">📐 Toán Học</button>
+    <button class="cat-btn" data-cat="van">📚 Văn Học</button>
+  </div>
+  
+  <!-- Games Grid -->
+  <div class="games-grid">
+    <!-- Python Game -->
+    <a href="./55_thcs_tin_hoc_python/index.html" class="game-card" data-category="tin-hoc">
+      <div class="game-card-thumb" style="background:linear-gradient(135deg,#0284C7 0%,#38BDF8 50%,#F59E0B 100%)">
+        🐍
+      </div>
+      <div class="game-card-body">
+        <span class="game-card-badge badge-tin-hoc">Tin Học</span>
+        <h3 class="game-card-title">Thuật Toán & Lập Trình Python</h3>
+        <p class="game-card-desc">Khám phá tư duy thuật toán, cấu trúc điều khiển và lập trình Python cơ bản cho học sinh THCS.</p>
+        <div class="game-card-meta">
+          <span>❓ 5 câu hỏi</span>
+          <span>⭐ 3 sao</span>
+          <span>⏱️ Đếm ngược</span>
+        </div>
+      </div>
+    </a>
+    
+    <!-- Placeholder cards (dùng sau mở rộng) -->
+    <div class="game-card" style="opacity:0.5;cursor:default;box-shadow:0 8px 0 #94A3B8">
+      <div class="game-card-thumb" style="background:#E2E8F0">🔒</div>
+      <div class="game-card-body">
+        <span class="game-card-badge" style="background:#E2E8F0;color:#64748B">Sắp ra mắt</span>
+        <h3 class="game-card-title">Toán Tử Số Học</h3>
+        <p class="game-card-desc">Nắm vững các phép tính cơ bản qua trò chơi tương tác.</p>
+        <div class="game-card-meta"><span>🔜 Đang phát triển</span></div>
+      </div>
+    </div>
+    
+    <div class="game-card" style="opacity:0.5;cursor:default;box-shadow:0 8px 0 #94A3B8">
+      <div class="game-card-thumb" style="background:#E2E8F0">🔒</div>
+      <div class="game-card-body">
+        <span class="game-card-badge" style="background:#E2E8F0;color:#64748B">Sắp ra mắt</span>
+        <h3 class="game-card-title">Vòng Lặp Trong Python</h3>
+        <p class="game-card-desc">Tìm hiểu cách sử dụng vòng lặp for và while hiệu quả.</p>
+        <div class="game-card-meta"><span>🔜 Đang phát triển</span></div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Zalo Support Widget -->
+  <div class="zalo-widget">
+    <div class="zalo-popup" id="zaloPopup">
+      <div class="zalo-popup-header">💬 Hỗ Trợ Giáo Viên</div>
+      <div class="zalo-popup-body">
+        <p>Cần giúp đỡ? Kết nối với chúng tôi qua Zalo!</p>
+        <a href="https://zalo.me/" target="_blank" class="zalo-popup-link">
+          💙 Mở Zalo
+        </a>
+      </div>
+    </div>
+    <button class="zalo-btn" id="zaloBtn" aria-label="Hỗ trợ qua Zalo">💙</button>
+  </div>
+  
+  <script>
+    // Category filter
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        document.querySelectorAll('.game-card').forEach(card => {
+          if (cat === 'all') {
+            card.style.display = '';
+          } else if (card.dataset.category === cat) {
+            card.style.display = '';
+          } else {
+            card.style.display = card.style.opacity === '0.5' ? '' : 'none';
+          }
+        });
+      });
+    });
+    
+    // Zalo widget toggle
+    const zaloBtn = document.getElementById('zaloBtn');
+    const zaloPopup = document.getElementById('zaloPopup');
+    zaloBtn.addEventListener('click', () => {
+      zaloPopup.classList.toggle('show');
+    });
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.zalo-widget')) zaloPopup.classList.remove('show');
+    });
+  </script>
+</body>
+</html>

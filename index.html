@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0284C7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Học Lập Trình Python | PWA Giáo Dục</title>
+  <link rel="manifest" href="./manifest.json">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(160deg, #F0F9FF, #FEF9C3 35%, #FDF2F8 70%, #F0FDF4);
+      overflow: hidden;
+    }
+    
+    /* Animated wave background */
+    .wave-bg {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 150px;
+      background: 
+        radial-gradient(ellipse at 20% 80%, rgba(2, 132, 199, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 60%, rgba(245, 158, 11, 0.06) 0%, transparent 50%);
+      animation: waveFlow 8s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .wave-bg::before,
+    .wave-bg::after {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 100%;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 150'%3E%3Cpath fill='%230284C7' fill-opacity='0.05' d='M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,64C960,75,1056,85,1152,80C1248,75,1344,53,1392,42.7L1440,32L1440,150L1392,150C1344,150,1248,150,1152,150C1056,150,960,150,864,150C768,150,672,150,576,150C480,150,384,150,288,150C192,150,96,150,48,150L0,150Z'%3E%3C/path%3E%3C/svg%3E") repeat-x;
+      background-size: 50% 100%;
+    }
+    .wave-bg::before { animation: waveMove 6s linear infinite; top: 0; }
+    .wave-bg::after { animation: waveMove 8s linear infinite reverse; top: 10px; opacity: 0.5; }
+    
+    @keyframes waveFlow {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-10%); }
+    }
+    @keyframes waveMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 50% 0; }
+    }
+    
+    /* Floating decorative elements */
+    .float-icon {
+      position: fixed;
+      font-size: 2rem;
+      opacity: 0.15;
+      animation: floatIcon 6s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .float-icon:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+    .float-icon:nth-child(2) { top: 20%; right: 15%; animation-delay: 1s; }
+    .float-icon:nth-child(3) { bottom: 25%; left: 8%; animation-delay: 2s; }
+    .float-icon:nth-child(4) { bottom: 15%; right: 10%; animation-delay: 3s; }
+    .float-icon:nth-child(5) { top: 50%; left: 5%; animation-delay: 1.5s; }
+    
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(10deg); }
+    }
+    
+    .container {
+      text-align: center;
+      z-index: 1;
+      padding: 2rem;
+    }
+    
+    .logo {
+      font-size: clamp(3rem, 8vw, 5rem);
+      margin-bottom: 0.5rem;
+      animation: logoPulse 2s ease-in-out infinite;
+    }
+    
+    @keyframes logoPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    h1 {
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      font-weight: 800;
+      color: #0284C7;
+      margin-bottom: 0.5rem;
+    }
+    
+    .subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: #64748B;
+      margin-bottom: 2rem;
+      font-weight: 600;
+    }
+    
+    .loading-text {
+      font-size: 1rem;
+      color: #94A3B8;
+      animation: blink 1.5s ease-in-out infinite;
+    }
+    
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    
+    /* Progress bar */
+    .loader {
+      width: 200px;
+      height: 6px;
+      background: #E2E8F0;
+      border-radius: 3px;
+      margin: 1rem auto;
+      overflow: hidden;
+    }
+    .loader-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0284C7, #F59E0B);
+      border-radius: 3px;
+      animation: loadProgress 1.5s ease-in-out forwards;
+    }
+    @keyframes loadProgress {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative floating icons -->
+  <div class="float-icon">🐍</div>
+  <div class="float-icon">⭐</div>
+  <div class="float-icon">💡</div>
+  <div class="float-icon">🔥</div>
+  <div class="float-icon">🏆</div>
+  
+  <div class="wave-bg"></div>
+  
+  <div class="container">
+    <div class="logo">🐍</div>
+    <h1>Học Lập Trình Python</h1>
+    <p class="subtitle">Tin Học THCS • Thuật Toán & Lập Trình</p>
+    
+    <div class="loader">
+      <div class="loader-fill"></div>
+    </div>
+    <p class="loading-text">Đang tải nền tảng...</p>
+  </div>
+
+  <script>
+    // Register Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js', { scope: './' })
+        .then(reg => console.log('✅ SW registered:', reg.scope))
+        .catch(err => console.error('❌ SW failed:', err));
+    }
+    
+    // Redirect to games library after brief loading
+    setTimeout(() => {
+      window.location.href = './games/index.html';
+    }, 1800);
+  </script>
+</body>
+</html>

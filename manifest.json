@@ -1,0 +1,29 @@
+{
+  "name": "Học Lập Trình Python - Tin Học THCS",
+  "short_name": "PythonTHCS",
+  "description": "Nền tảng trò chơi giáo dục tương tác thuật toán & lập trình Python dành cho học sinh THCS",
+  "start_url": "./games/55_thcs_tin_hoc_python/game_01_Bat_dau.html",
+  "display": "standalone",
+  "background_color": "#F0F9FF",
+  "theme_color": "#0284C7",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "games"],
+  "lang": "vi",
+  "dir": "ltr",
+  "prefer_related_applications": false
+}
